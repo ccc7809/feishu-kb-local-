@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "feishu-kb-local"
+version = "0.1.0"
+description = "飞书知识库 MCP skills：把飞书 Wiki 同步到本地并提供检索能力，供上层 Agent（如 openclaw）调用。本身不跑 LLM。"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "feishu-kb-local" }]
+
+dependencies = [
+    "lark-oapi>=1.2.5",
+    "requests>=2.31.0",
+    "numpy>=1.26.0",
+    "jieba>=0.42.1",
+    "rank-bm25>=0.2.2",
+    "python-dotenv>=1.0.0",
+    "pyyaml>=6.0",
+    "tqdm>=4.66.0",
+    "loguru>=0.7.0",
+    "mcp>=1.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "ruff>=0.1.0",
+]
+
+# 上层 Agent 启动入口：stdio MCP
+[project.scripts]
+feishu-mcp = "mcp_server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
